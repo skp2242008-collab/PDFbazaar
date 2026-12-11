@@ -295,7 +295,7 @@ export function AdminProductForm({
   if (loading) {
     return (
       <div className="flex min-h-60 items-center justify-center">
-        <Loader2 className="h-7 w-7 animate-spin text-blue-600" />
+        <Loader2 className="h-7 w-7 animate-spin text-[#3F72AF]" />
       </div>
     );
   }
@@ -303,10 +303,10 @@ export function AdminProductForm({
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs space-y-5"
+      className="space-y-4 rounded-2xl border border-[#DBE2EF] bg-white p-3.5 shadow-xs sm:space-y-5 sm:p-6"
     >
-      <div className="flex items-center justify-between border-b border-slate-100 pb-3">
-        <h3 className="text-lg font-bold text-slate-900">
+      <div className="flex items-center justify-between border-b border-[#DBE2EF]/70 pb-3">
+        <h3 className="text-lg font-bold text-[#112D4E]">
           {productId ? "Edit Product" : "Add New Product"}
         </h3>
         {onCancel && (
@@ -465,11 +465,11 @@ export function AdminProductForm({
               Public watermarked/preview images (JPG, PNG, WEBP).
             </p>
           </div>
-          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-white border border-slate-300 px-3 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-100">
+          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-white border border-[#DBE2EF] px-3 py-1.5 text-xs font-semibold text-[#112D4E] hover:bg-[#F9F7F7]">
             {uploadingPreview ? (
-              <Loader2 className="h-4 w-4 animate-spin" />
+              <Loader2 className="h-4 w-4 animate-spin text-[#3F72AF]" />
             ) : (
-              <ImagePlus className="h-4 w-4 text-blue-600" />
+              <ImagePlus className="h-4 w-4 text-[#3F72AF]" />
             )}
             Upload Images
             <input
@@ -511,18 +511,18 @@ export function AdminProductForm({
       </div>
 
       {/* Private Downloadable Content Files */}
-      <div className="rounded-xl border border-blue-200 bg-blue-50/40 p-4">
+      <div className="rounded-xl border border-[#DBE2EF] bg-[#DBE2EF]/35 p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h4 className="text-sm font-bold text-slate-900">
+            <h4 className="text-sm font-bold text-[#112D4E]">
               Downloadable Content Files (Private Raw Storage)
             </h4>
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-[#112D4E]/75">
               Supports PDF, PPT/PPTX, XLS/XLSX, DOC/DOCX, TXT, JPG/PNG, CSV, MD,
               ZIP. Stored privately and never publicly accessible.
             </p>
           </div>
-          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-blue-700">
+          <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl bg-[#3F72AF] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[#112D4E]">
             {uploadingFile ? (
               <Loader2 className="h-4 w-4 animate-spin" />
             ) : (
@@ -544,14 +544,14 @@ export function AdminProductForm({
           {files.map((f, idx) => (
             <div
               key={(f._id || f.storageKey) + idx}
-              className="flex items-center justify-between rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs"
+              className="flex items-center justify-between rounded-lg border border-[#DBE2EF] bg-white px-3 py-2 text-xs"
             >
               <div className="flex items-center gap-2 min-w-0">
-                <FileText className="h-4 w-4 shrink-0 text-blue-600" />
-                <span className="truncate font-semibold text-slate-800">
+                <FileText className="h-4 w-4 shrink-0 text-[#3F72AF]" />
+                <span className="truncate font-semibold text-[#112D4E]">
                   {f.fileName}
                 </span>
-                <span className="text-slate-400">
+                <span className="text-[#112D4E]/55">
                   ({formatBytes(f.size)} • {f.deliveryType})
                 </span>
               </div>
@@ -565,17 +565,17 @@ export function AdminProductForm({
             </div>
           ))}
           {files.length === 0 && (
-            <p className="text-xs text-slate-500">No content files uploaded yet.</p>
+            <p className="text-xs text-[#112D4E]/65">No content files uploaded yet.</p>
           )}
         </div>
       </div>
 
-      <label className="inline-flex items-center gap-2 text-sm font-medium text-slate-700">
+      <label className="inline-flex items-center gap-2 text-sm font-medium text-[#112D4E]">
         <input
           type="checkbox"
           checked={isActive}
           onChange={(e) => setIsActive(e.target.checked)}
-          className="h-4 w-4 rounded border-slate-300 text-blue-600"
+          className="h-4 w-4 rounded border-[#DBE2EF] text-[#3F72AF] accent-[#3F72AF]"
         />
         Active (visible in storefront)
       </label>
@@ -584,7 +584,7 @@ export function AdminProductForm({
         <button
           type="submit"
           disabled={saving || uploadingPreview || uploadingFile}
-          className="inline-flex items-center gap-2 rounded-xl bg-blue-600 px-6 py-2.5 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-xl bg-[#3F72AF] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#112D4E] disabled:opacity-60"
         >
           {saving && <Loader2 className="h-4 w-4 animate-spin" />}
           {productId ? "Save Changes" : "Create Product"}

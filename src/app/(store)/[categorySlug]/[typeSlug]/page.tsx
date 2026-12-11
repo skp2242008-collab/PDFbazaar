@@ -73,31 +73,31 @@ export default async function CategoryTypePage({
         dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(breadcrumbJsonLd) }}
       />
 
-      <section className="border-b border-slate-200 bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+      <section className="border-b border-[#DBE2EF] bg-white">
+        <div className="mx-auto max-w-7xl px-2.5 py-4 sm:px-6 sm:py-8">
           <nav
             aria-label="Breadcrumb"
-            className="mb-4 flex flex-wrap items-center gap-1.5 text-sm text-slate-500"
+            className="mb-3 flex flex-wrap items-center gap-1.5 text-xs text-[#112D4E]/70 sm:mb-4 sm:text-sm"
           >
-            <Link href="/" className="hover:text-blue-600">
+            <Link href="/" className="hover:text-[#3F72AF]">
               Home
             </Link>
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            <Link href={`/${category.slug}`} className="hover:text-blue-600">
+            <Link href={`/${category.slug}`} className="hover:text-[#3F72AF]">
               {category.name}
             </Link>
             <ChevronRight className="h-4 w-4" aria-hidden="true" />
-            <span className="font-medium text-slate-900">{typeObj.name}</span>
+            <span className="font-medium text-[#112D4E]">{typeObj.name}</span>
           </nav>
 
-          <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">
+          <h1 className="text-xl font-extrabold text-[#112D4E] sm:text-3xl">
             {typeObj.name} — {category.name}
           </h1>
 
-          <div className="mt-5 flex flex-wrap gap-2">
+          <div className="mt-4 flex flex-wrap gap-1.5 sm:mt-5 sm:gap-2">
             <Link
               href={`/${category.slug}`}
-              className="rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-medium text-slate-700 hover:border-blue-300 hover:bg-blue-50"
+              className="rounded-full border border-[#DBE2EF] bg-[#F9F7F7] px-3.5 py-1.5 text-xs font-medium text-[#112D4E] hover:border-[#3F72AF] hover:bg-[#DBE2EF]/50"
             >
               All {category.name}
             </Link>
@@ -107,8 +107,8 @@ export default async function CategoryTypePage({
                 href={`/${category.slug}/${t.slug}`}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
                   t.slug === typeObj.slug
-                    ? "bg-blue-600 text-white"
-                    : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-blue-300 hover:bg-blue-50"
+                    ? "bg-[#3F72AF] text-white"
+                    : "border border-[#DBE2EF] bg-[#F9F7F7] text-[#112D4E] hover:border-[#3F72AF] hover:bg-[#DBE2EF]/50"
                 }`}
               >
                 {t.name}

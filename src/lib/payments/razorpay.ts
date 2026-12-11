@@ -232,9 +232,15 @@ export class RazorpayPaymentProvider implements PaymentProvider {
             : undefined,
       transactionId:
         typeof paymentEntity.id === "string" ? paymentEntity.id : undefined,
-      status: mapRazorpayStatus(
-        String(paymentEntity.status || (eventType === "order.paid" ? "paid" : ""))
-      ),
+      status:
+        eventType === "refund.processed"
+          ? "refunded"
+          : mapRazorpayStatus(
+              String(
+                paymentEntity.status ||
+                  (eventType === "order.paid" ? "paid" : "")
+              )
+            ),
       amountInInr: amountPaise > 0 ? amountPaise / 100 : undefined,
       raw: parsed,
     };

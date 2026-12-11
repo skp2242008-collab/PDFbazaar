@@ -26,7 +26,7 @@ export async function fulfillOrderPayment(input: FulfillPaymentInput) {
     ? await Order.findOne({ orderId: input.orderId })
     : null;
 
-  let payment = input.gatewayOrderId
+  const payment = input.gatewayOrderId
     ? await Payment.findOne({
         gateway: input.gateway,
         gatewayOrderId: input.gatewayOrderId,

@@ -1,9 +1,11 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 import { Loader2, Send, X } from "lucide-react";
 
 export default function ContactModal({ onClose }: { onClose: () => void }) {
+  const [mounted, setMounted] = useState(false);
   const [email, setEmail] = useState("");
   const [message, setMessage] = useState("");
   const [submitting, setSubmitting] = useState(false);
@@ -13,6 +15,7 @@ export default function ContactModal({ onClose }: { onClose: () => void }) {
   } | null>(null);
 
   useEffect(() => {
+    setMounted(true);
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === "Escape") onClose();
     }
@@ -31,7 +34,13 @@ export default function ContactModal({ onClose }: { onClose: () => void }) {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, message }),
       });
-      const data = (await res.json()) as { message?: string; error?: string };
+      const text = await res.text();
+      let data: { message?: string; error?: string } = {};
+      try {
+        data = JSON.parse(text) as { message?: string; error?: string };
+      } catch {
+        throw new Error(`Unexpected server response (${res.status})`);
+      }
       if (!res.ok) {
         throw new Error(data.error || "Could not send your message");
       }
@@ -51,9 +60,11 @@ export default function ContactModal({ onClose }: { onClose: () => void }) {
     }
   }
 
-  return (
+  if (!mounted) return null;
+
+  return createPortal(
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#112D4E]/65 p-3 backdrop-blur-xs sm:p-4"
       role="dialog"
       aria-modal="true"
       aria-labelledby="contact-modal-heading"
@@ -61,28 +72,28 @@ export default function ContactModal({ onClose }: { onClose: () => void }) {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      <div className="relative w-full max-w-md rounded-2xl border border-slate-200 bg-white p-6 shadow-2xl sm:p-7">
+      <div className="relative w-full max-w-md rounded-2xl border border-[#DBE2EF] bg-[#F9F7F7] p-4 shadow-2xl sm:p-7">
         <button
           type="button"
           onClick={onClose}
           aria-label="Close contact dialog"
-          className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 hover:text-slate-700"
+          className="absolute right-3 top-3 rounded-lg p-1.5 text-[#3F72AF] hover:bg-[#DBE2EF] hover:text-[#112D4E]"
         >
           <X className="h-5 w-5" />
         </button>
 
         <h2
           id="contact-modal-heading"
-          className="text-xl font-bold text-slate-900"
+          className="text-lg font-bold text-[#112D4E] sm:text-xl"
         >
           Contact Us
         </h2>
 
-        <form onSubmit={handleSubmit} className="mt-4 space-y-4">
+        <form onSubmit={handleSubmit} className="mt-3.5 space-y-3.5">
           <div>
             <label
               htmlFor="contact-modal-email"
-              className="block text-sm font-medium text-slate-700"
+              className="block text-xs font-semibold uppercase tracking-wide text-[#112D4E]/75"
             >
               Email
             </label>
@@ -93,14 +104,14 @@ export default function ContactModal({ onClose }: { onClose: () => void }) {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
+              className="mt-1 w-full rounded-xl border border-[#DBE2EF] bg-white px-3 py-2 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF] focus:ring-2 focus:ring-[#3F72AF]/20"
             />
           </div>
 
           <div>
             <label
               htmlFor="contact-modal-message"
-              className="block text-sm font-medium text-slate-700"
+              className="block text-xs font-semibold uppercase tracking-wide text-[#112D4E]/75"
             >
               Message
             </label>
@@ -111,16 +122,16 @@ export default function ContactModal({ onClose }: { onClose: () => void }) {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="Kya chahiye?"
-              className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
+              className="mt-1 w-full rounded-xl border border-[#DBE2EF] bg-white px-3 py-2 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF] focus:ring-2 focus:ring-[#3F72AF]/20"
             />
           </div>
 
           {status && (
             <div
               role="status"
-              className={`rounded-xl px-4 py-2.5 text-sm ${
+              className={`rounded-xl px-3.5 py-2.5 text-sm ${
                 status.type === "success"
-                  ? "border border-emerald-200 bg-emerald-50 text-emerald-800"
+                  ? "border border-[#3F72AF]/30 bg-[#DBE2EF] text-[#112D4E]"
                   : "border border-red-200 bg-red-50 text-red-700"
               }`}
             >
@@ -131,7 +142,7 @@ export default function ContactModal({ onClose }: { onClose: () => void }) {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#3F72AF] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[#112D4E] disabled:opacity-60"
           >
             {submitting ? (
               <>
@@ -147,6 +158,7 @@ export default function ContactModal({ onClose }: { onClose: () => void }) {
           </button>
         </form>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

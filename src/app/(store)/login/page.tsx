@@ -40,16 +40,16 @@ export default async function LoginPage({
     : null;
 
   return (
-    <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-md items-center px-4 py-12">
-      <div className="w-full rounded-2xl border border-slate-200 bg-white p-7 shadow-sm">
-        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-blue-600">
-          <ShieldCheck className="h-6 w-6" aria-hidden="true" />
+    <div className="mx-auto flex min-h-[calc(100vh-4rem)] max-w-md items-center px-3 py-6 sm:px-4 sm:py-12">
+      <div className="w-full rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-sm sm:p-7">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-[#DBE2EF] text-[#112D4E]">
+          <ShieldCheck className="h-6 w-6 text-[#3F72AF]" aria-hidden="true" />
         </div>
 
-        <h1 className="mt-4 text-center text-2xl font-extrabold text-slate-900">
+        <h1 className="mt-4 text-center text-xl font-extrabold text-[#112D4E] sm:text-2xl">
           Sign in to PDFBazaar
         </h1>
-        <p className="mt-1.5 text-center text-sm text-slate-600">
+        <p className="mt-1.5 text-center text-sm text-[#112D4E]/75">
           Continue with your Google account to sync your cart and access your
           purchases anytime.
         </p>
@@ -65,7 +65,7 @@ export default async function LoginPage({
 
         <a
           href={`/api/auth/google?next=${encodeURIComponent(nextPath)}`}
-          className="mt-6 flex w-full items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white px-4 py-3 text-sm font-semibold text-slate-800 shadow-xs transition hover:bg-slate-50"
+          className="mt-5 flex w-full items-center justify-center gap-3 rounded-xl border border-[#DBE2EF] bg-[#F9F7F7] px-4 py-3 text-sm font-semibold text-[#112D4E] shadow-xs transition hover:bg-[#DBE2EF]/60 sm:mt-6"
         >
           <svg className="h-5 w-5" viewBox="0 0 24 24" aria-hidden="true">
             <path
@@ -88,13 +88,13 @@ export default async function LoginPage({
           Continue with Google
         </a>
 
-        <div className="mt-6 border-t border-slate-100 pt-5 text-center">
-          <p className="text-xs text-slate-500">
+        <div className="mt-6 border-t border-[#DBE2EF] pt-5 text-center">
+          <p className="text-xs text-[#112D4E]/70">
             Purchased as a guest without signing in?
           </p>
           <Link
             href="/orders/resend"
-            className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-blue-600 hover:underline"
+            className="mt-1.5 inline-flex items-center gap-1.5 text-sm font-semibold text-[#3F72AF] hover:underline"
           >
             <MailCheck className="h-4 w-4" aria-hidden="true" />
             Resend my download link

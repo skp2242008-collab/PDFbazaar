@@ -212,22 +212,22 @@ export function AdminProducts({ refreshKey = 0 }: { refreshKey?: number }) {
         <button
           type="button"
           onClick={() => setEditingId(null)}
-          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700"
+          className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#3F72AF] px-4 py-2 text-sm font-semibold text-white hover:bg-[#112D4E]"
         >
           <Plus className="h-4 w-4" />
           Add Product
         </button>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+      <div className="overflow-x-auto rounded-2xl border border-[#DBE2EF] bg-white shadow-xs">
         {loading ? (
           <div className="flex h-44 items-center justify-center">
-            <Loader2 className="h-6 w-6 animate-spin text-blue-600" />
+            <Loader2 className="h-6 w-6 animate-spin text-[#3F72AF]" />
           </div>
         ) : (
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-slate-600">
+              <tr className="border-b border-[#DBE2EF] bg-[#F9F7F7] text-[#112D4E]/75">
                 <th className="px-4 py-3 font-semibold">Title</th>
                 <th className="px-4 py-3 font-semibold">Category / Type</th>
                 <th className="px-4 py-3 font-semibold">Price</th>

@@ -266,7 +266,7 @@ export function AppProvider({
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-4 right-4 z-50 rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white shadow-lg"
+          className="fixed bottom-4 right-3 z-50 rounded-xl bg-[#112D4E] px-4 py-2.5 text-sm font-medium text-white shadow-lg sm:right-4"
         >
           {toast}
         </div>

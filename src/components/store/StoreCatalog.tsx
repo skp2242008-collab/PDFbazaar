@@ -55,7 +55,6 @@ export function StoreCatalog({
 
   const restoreUrlRef = useRef<string>("/");
 
-  // Available types: either the selected category's types, or unique DB types across all categories
   const availableTypes = useMemo<PublicTypeItem[]>(() => {
     if (activeCategory) {
       return (
@@ -187,9 +186,9 @@ export function StoreCatalog({
   return (
     <div>
       {showHero && (
-        <section className="border-b border-slate-200 bg-white">
+        <section className="border-b border-[#DBE2EF] bg-white">
           {/* 4.00:1 Hero Banner with public/hero.png background */}
-          <div className="relative flex w-full items-center overflow-hidden bg-[#2c3437] min-h-[250px] sm:aspect-[4/1]">
+          <div className="relative flex min-h-[210px] w-full items-center overflow-hidden bg-[#112D4E] sm:aspect-[4/1]">
             <Image
               src="/hero.png"
               alt="PDFBazaar Hero Banner"
@@ -200,16 +199,16 @@ export function StoreCatalog({
               className="object-cover object-center"
             />
             <div
-              className="absolute inset-0 bg-gradient-to-b from-slate-950/60 via-slate-950/50 to-slate-950/75"
+              className="absolute inset-0 bg-gradient-to-b from-[#112D4E]/75 via-[#112D4E]/55 to-[#112D4E]/85"
               aria-hidden="true"
             />
 
-            <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-6 sm:px-6">
+            <div className="relative z-10 mx-auto w-full max-w-7xl px-2.5 py-4 sm:px-6 sm:py-6">
               <div className="mx-auto max-w-3xl text-center">
-                <h1 className="text-2xl font-extrabold tracking-tight text-white drop-shadow-sm sm:text-4xl lg:text-5xl">
+                <h1 className="text-xl font-extrabold tracking-tight text-[#F9F7F7] drop-shadow-sm sm:text-4xl lg:text-5xl">
                   Digital Zaroorat Ka Smart Bazaar!
                 </h1>
-                <p className="mt-2 text-sm text-slate-100/95 drop-shadow-xs sm:text-base">
+                <p className="mt-1.5 text-xs text-[#DBE2EF] drop-shadow-xs sm:mt-2 sm:text-base">
                   Curated study notes, ready-to-present decks, smart Excel
                   trackers, and crisp templates. Pay securely in INR and
                   download immediately.
@@ -218,11 +217,11 @@ export function StoreCatalog({
                 {/* Search + Only Two Filters: Category and Type */}
                 <form
                   onSubmit={handleSearchSubmit}
-                  className="mx-auto mt-4 flex max-w-3xl flex-col gap-2 rounded-2xl border border-white/25 bg-white/95 p-2 shadow-lg backdrop-blur-xs sm:flex-row sm:items-center"
+                  className="mx-auto mt-3 flex max-w-3xl flex-col gap-1.5 rounded-2xl border border-[#DBE2EF] bg-[#F9F7F7]/95 p-1.5 shadow-lg backdrop-blur-xs sm:mt-4 sm:flex-row sm:items-center sm:gap-2 sm:p-2"
                 >
-                  <div className="flex flex-1 items-center gap-2 px-1">
+                  <div className="flex flex-1 items-center gap-2 px-1.5">
                     <Search
-                      className="h-5 w-5 shrink-0 text-slate-400"
+                      className="h-4 w-4 shrink-0 text-[#3F72AF] sm:h-5 sm:w-5"
                       aria-hidden="true"
                     />
                     <input
@@ -231,16 +230,16 @@ export function StoreCatalog({
                       onChange={(e) => setSearchQuery(e.target.value)}
                       placeholder="Search notes, pitch decks, spreadsheets, resumes..."
                       aria-label="Search digital products"
-                      className="w-full bg-transparent py-1.5 text-sm text-slate-900 outline-none"
+                      className="w-full bg-transparent py-1 text-sm text-[#112D4E] outline-none placeholder:text-[#112D4E]/50 sm:py-1.5"
                     />
                   </div>
 
-                  <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-nowrap sm:items-center">
+                  <div className="grid grid-cols-2 gap-1.5 sm:flex sm:flex-nowrap sm:items-center sm:gap-2">
                     <select
                       aria-label="Filter by Category"
                       value={activeCategory}
                       onChange={(e) => handleCategoryChange(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-800 outline-none transition focus:border-orange-500 focus:bg-white sm:w-36"
+                      className="w-full rounded-xl border border-[#DBE2EF] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#112D4E] outline-none transition focus:border-[#3F72AF] sm:w-36 sm:py-2"
                     >
                       <option value="">All Categories</option>
                       {categories.map((cat) => (
@@ -254,7 +253,7 @@ export function StoreCatalog({
                       aria-label="Filter by Type"
                       value={activeType}
                       onChange={(e) => handleTypeChange(e.target.value)}
-                      className="w-full rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-800 outline-none transition focus:border-orange-500 focus:bg-white sm:w-40"
+                      className="w-full rounded-xl border border-[#DBE2EF] bg-white px-2.5 py-1.5 text-xs font-semibold text-[#112D4E] outline-none transition focus:border-[#3F72AF] sm:w-40 sm:py-2"
                     >
                       <option value="all">All Types</option>
                       {availableTypes.map((t) => (
@@ -266,7 +265,7 @@ export function StoreCatalog({
 
                     <button
                       type="submit"
-                      className="col-span-2 shrink-0 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-blue-700 sm:col-span-1"
+                      className="col-span-2 shrink-0 rounded-xl bg-[#3F72AF] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#112D4E] sm:col-span-1 sm:text-sm"
                     >
                       Search
                     </button>
@@ -277,18 +276,18 @@ export function StoreCatalog({
           </div>
 
           {/* Compact Horizontal Pill-Style Category Navigation */}
-          <div className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
+          <div className="mx-auto max-w-7xl px-2.5 py-2.5 sm:px-6 sm:py-3">
             <nav
               aria-label="Product categories"
-              className="flex items-center gap-2 overflow-x-auto flex-nowrap"
+              className="flex flex-nowrap items-center gap-1.5 overflow-x-auto sm:gap-2"
             >
               <button
                 type="button"
                 onClick={() => handleCategoryChange("")}
-                className={`shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm ${
+                className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-xs font-semibold transition sm:px-4 sm:py-1.5 sm:text-sm ${
                   activeCategory === ""
-                    ? "border border-orange-500 bg-orange-500 text-white shadow-xs"
-                    : "border border-slate-200 bg-slate-100 text-slate-800 hover:bg-slate-200/70"
+                    ? "border border-[#3F72AF] bg-[#3F72AF] text-white shadow-xs"
+                    : "border border-[#DBE2EF] bg-[#DBE2EF]/60 text-[#112D4E] hover:bg-[#DBE2EF]"
                 }`}
               >
                 All
@@ -301,10 +300,10 @@ export function StoreCatalog({
                     key={cat._id}
                     type="button"
                     onClick={() => handleCategoryChange(cat.slug)}
-                    className={`shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-semibold transition sm:text-sm ${
+                    className={`shrink-0 whitespace-nowrap rounded-full px-3.5 py-1 text-xs font-semibold transition sm:px-4 sm:py-1.5 sm:text-sm ${
                       isActive
-                        ? "border border-orange-500 bg-orange-500 text-white shadow-xs"
-                        : "border border-slate-200 bg-slate-100 text-slate-800 hover:bg-slate-200/70"
+                        ? "border border-[#3F72AF] bg-[#3F72AF] text-white shadow-xs"
+                        : "border border-[#DBE2EF] bg-[#DBE2EF]/60 text-[#112D4E] hover:bg-[#DBE2EF]"
                     }`}
                   >
                     {cat.name}
@@ -317,14 +316,14 @@ export function StoreCatalog({
       )}
 
       {/* Catalog Grid */}
-      <section className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+      <section className="mx-auto max-w-7xl px-2.5 py-4 sm:px-6 sm:py-6">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2 sm:mb-5">
           <div className="flex flex-wrap items-center gap-2">
-            <h2 className="text-lg font-bold text-slate-900 sm:text-xl">
+            <h2 className="text-base font-bold text-[#112D4E] sm:text-xl">
               {selectedCategoryName}
               {selectedTypeName ? ` — ${selectedTypeName}` : ""}
             </h2>
-            <span className="rounded-full bg-slate-200/70 px-2.5 py-0.5 text-xs font-semibold text-slate-700">
+            <span className="rounded-full bg-[#DBE2EF] px-2.5 py-0.5 text-xs font-semibold text-[#112D4E]">
               {pagination.total}
             </span>
           </div>
@@ -346,7 +345,7 @@ export function StoreCatalog({
                     page: 1,
                   });
                 }}
-                className="text-sm font-medium text-blue-600 hover:underline"
+                className="text-xs font-semibold text-[#3F72AF] hover:underline sm:text-sm"
               >
                 Reset filters
               </button>
@@ -354,21 +353,21 @@ export function StoreCatalog({
         </div>
 
         {loading ? (
-          <div className="flex min-h-56 items-center justify-center">
-            <Loader2 className="h-7 w-7 animate-spin text-blue-600" />
+          <div className="flex min-h-48 items-center justify-center">
+            <Loader2 className="h-7 w-7 animate-spin text-[#3F72AF]" />
           </div>
         ) : products.length === 0 ? (
-          <div className="rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-14 text-center">
-            <p className="text-base font-semibold text-slate-800">
+          <div className="rounded-2xl border border-dashed border-[#DBE2EF] bg-white px-4 py-10 text-center sm:px-6 sm:py-14">
+            <p className="text-base font-semibold text-[#112D4E]">
               No products found matching your selection.
             </p>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-[#3F72AF]">
               Try choosing &ldquo;All&rdquo; or adjusting your Category and Type
               filters.
             </p>
           </div>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          <div className="grid gap-3.5 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 xl:grid-cols-4">
             {products.map((product) => (
               <ProductCard
                 key={product._id}
@@ -381,7 +380,7 @@ export function StoreCatalog({
 
         {/* Pagination */}
         {pagination.totalPages > 1 && (
-          <div className="mt-8 flex items-center justify-center gap-3">
+          <div className="mt-6 flex items-center justify-center gap-3 sm:mt-8">
             <button
               type="button"
               disabled={pagination.page <= 1 || loading}
@@ -393,12 +392,12 @@ export function StoreCatalog({
                   page: pagination.page - 1,
                 })
               }
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+              className="inline-flex items-center gap-1 rounded-xl border border-[#DBE2EF] bg-white px-3 py-1.5 text-xs font-medium text-[#112D4E] hover:bg-[#DBE2EF]/50 disabled:opacity-50 sm:px-3.5 sm:py-2 sm:text-sm"
             >
               <ChevronLeft className="h-4 w-4" />
               Previous
             </button>
-            <span className="text-sm font-medium text-slate-600">
+            <span className="text-xs font-medium text-[#112D4E]/75 sm:text-sm">
               Page {pagination.page} of {pagination.totalPages}
             </span>
             <button
@@ -412,7 +411,7 @@ export function StoreCatalog({
                   page: pagination.page + 1,
                 })
               }
-              className="inline-flex items-center gap-1 rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 disabled:opacity-50"
+              className="inline-flex items-center gap-1 rounded-xl border border-[#DBE2EF] bg-white px-3 py-1.5 text-xs font-medium text-[#112D4E] hover:bg-[#DBE2EF]/50 disabled:opacity-50 sm:px-3.5 sm:py-2 sm:text-sm"
             >
               Next
               <ChevronRight className="h-4 w-4" />

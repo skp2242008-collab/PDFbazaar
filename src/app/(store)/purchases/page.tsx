@@ -95,26 +95,26 @@ function PurchasesContent() {
 
   if (!user) {
     return (
-      <div className="mx-auto max-w-xl px-4 py-14 text-center sm:px-6">
-        <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-xs">
-          <Package className="mx-auto h-12 w-12 text-blue-600" />
-          <h1 className="mt-3 text-xl font-bold text-slate-900">
+      <div className="mx-auto max-w-xl px-2.5 py-6 text-center sm:px-6 sm:py-14">
+        <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 shadow-xs sm:p-8">
+          <Package className="mx-auto h-11 w-11 text-[#3F72AF] sm:h-12 sm:w-12" />
+          <h1 className="mt-3 text-lg font-bold text-[#112D4E] sm:text-xl">
             Sign in to view My Purchases
           </h1>
-          <p className="mt-1.5 text-sm text-slate-600">
+          <p className="mt-1.5 text-sm text-[#112D4E]/75">
             Log in with Google to view your purchase history, or use your
             checkout email to resend guest download links.
           </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
+          <div className="mt-5 flex flex-wrap justify-center gap-2.5 sm:mt-6 sm:gap-3">
             <Link
               href="/login?next=/purchases"
-              className="rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+              className="rounded-xl bg-[#3F72AF] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#112D4E]"
             >
               Sign in with Google
             </Link>
             <Link
               href="/orders/resend"
-              className="rounded-xl border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+              className="rounded-xl border border-[#DBE2EF] bg-white px-5 py-2.5 text-sm font-semibold text-[#112D4E] hover:bg-[#F9F7F7]"
             >
               Resend Guest Link
             </Link>
@@ -125,29 +125,29 @@ function PurchasesContent() {
   }
 
   return (
-    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-4">
+    <div className="mx-auto max-w-5xl px-2.5 py-4 sm:px-6 sm:py-8">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DBE2EF] pb-3.5 sm:pb-4">
         <div>
-          <h1 className="text-2xl font-extrabold text-slate-900">
+          <h1 className="text-xl font-extrabold text-[#112D4E] sm:text-2xl">
             My Purchases
           </h1>
-          <p className="text-sm text-slate-500">
+          <p className="text-xs text-[#112D4E]/75 sm:text-sm">
             Includes orders placed with {user.email} (including prior guest
             orders).
           </p>
         </div>
         <Link
           href="/cart"
-          className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+          className="rounded-xl border border-[#DBE2EF] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#112D4E] hover:bg-[#F9F7F7] sm:px-4 sm:py-2 sm:text-sm"
         >
           Back to Cart
         </Link>
       </div>
 
       {successOrderId && (
-        <div className="mt-6 flex items-center gap-3 rounded-2xl border border-emerald-200 bg-emerald-50 p-4 text-emerald-900">
-          <CheckCircle2 className="h-5 w-5 shrink-0 text-emerald-600" />
-          <p className="text-sm font-medium">
+        <div className="mt-4 flex items-center gap-3 rounded-2xl border border-[#3F72AF]/25 bg-[#DBE2EF]/50 p-3.5 text-[#112D4E] sm:mt-6 sm:p-4">
+          <CheckCircle2 className="h-5 w-5 shrink-0 text-[#3F72AF]" />
+          <p className="text-xs font-medium sm:text-sm">
             Payment confirmed for order <strong>{successOrderId}</strong>! Your
             files are ready to download below.
           </p>
@@ -156,38 +156,38 @@ function PurchasesContent() {
 
       {loading ? (
         <div className="flex min-h-60 items-center justify-center">
-          <Loader2 className="h-7 w-7 animate-spin text-blue-600" />
+          <Loader2 className="h-7 w-7 animate-spin text-[#3F72AF]" />
         </div>
       ) : orders.length === 0 ? (
-        <div className="mt-8 rounded-2xl border border-dashed border-slate-300 bg-white px-6 py-16 text-center">
-          <Package className="mx-auto h-12 w-12 text-slate-300" />
-          <h2 className="mt-3 text-lg font-bold text-slate-900">
+        <div className="mt-6 rounded-2xl border border-dashed border-[#DBE2EF] bg-white px-4 py-12 text-center sm:mt-8 sm:px-6 sm:py-16">
+          <Package className="mx-auto h-12 w-12 text-[#3F72AF]/60" />
+          <h2 className="mt-3 text-lg font-bold text-[#112D4E]">
             No purchases yet
           </h2>
-          <p className="mt-1 text-sm text-slate-500">
+          <p className="mt-1 text-sm text-[#112D4E]/75">
             Once you complete a purchase, your downloadable files will appear
             here.
           </p>
           <Link
             href="/"
-            className="mt-5 inline-flex rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+            className="mt-5 inline-flex rounded-xl bg-[#3F72AF] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#112D4E]"
           >
             Explore Catalog
           </Link>
         </div>
       ) : (
-        <div className="mt-6 space-y-5">
+        <div className="mt-4 space-y-3.5 sm:mt-6 sm:space-y-5">
           {orders.map((order) => (
             <div
               key={order._id}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+              className="rounded-2xl border border-[#DBE2EF] bg-white p-3.5 shadow-xs sm:p-5"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-2.5 border-b border-[#DBE2EF]/70 pb-3">
                 <div>
-                  <div className="text-sm font-bold text-slate-900">
+                  <div className="text-sm font-bold text-[#112D4E]">
                     Order {order.orderId}
                   </div>
-                  <div className="text-xs text-slate-500">
+                  <div className="text-xs text-[#112D4E]/70">
                     {new Date(order.createdAt).toLocaleString("en-IN")} •{" "}
                     {order.gateway}
                   </div>
@@ -201,26 +201,26 @@ function PurchasesContent() {
                   >
                     {order.status}
                   </span>
-                  <span className="text-base font-extrabold text-slate-900">
+                  <span className="text-base font-extrabold text-[#112D4E]">
                     {formatINR(order.totalAmount)}
                   </span>
                 </div>
               </div>
 
-              <div className="mt-4 space-y-4">
+              <div className="mt-3.5 space-y-3 sm:mt-4 sm:space-y-4">
                 {order.items.map((item) => (
                   <div
                     key={item.productId}
-                    className="rounded-xl border border-slate-100 bg-slate-50/70 p-3.5"
+                    className="rounded-xl border border-[#DBE2EF] bg-[#F9F7F7] p-3 sm:p-3.5"
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <Link
                         href={`/p/${item.slug}`}
-                        className="font-semibold text-slate-900 hover:text-blue-600"
+                        className="font-semibold text-[#112D4E] hover:text-[#3F72AF]"
                       >
                         {item.title}
                       </Link>
-                      <span className="text-sm font-semibold text-slate-700">
+                      <span className="text-sm font-semibold text-[#112D4E]">
                         {formatINR(item.finalPrice)}
                       </span>
                     </div>
@@ -242,17 +242,17 @@ function PurchasesContent() {
                                     file._id
                                   )
                                 }
-                                className="inline-flex items-center gap-2 rounded-lg border border-blue-200 bg-white px-3 py-1.5 text-xs font-semibold text-blue-700 shadow-2xs transition hover:bg-blue-50 disabled:opacity-60"
+                                className="inline-flex items-center gap-2 rounded-lg border border-[#3F72AF]/35 bg-white px-3 py-1.5 text-xs font-semibold text-[#3F72AF] shadow-2xs transition hover:bg-[#3F72AF] hover:text-white disabled:opacity-60"
                               >
                                 {downloadingKey === key ? (
                                   <Loader2 className="h-3.5 w-3.5 animate-spin" />
                                 ) : (
                                   <Download className="h-3.5 w-3.5" />
                                 )}
-                                <span className="max-w-52 truncate">
+                                <span className="max-w-44 truncate sm:max-w-52">
                                   {file.fileName}
                                 </span>
-                                <span className="text-slate-400">
+                                <span className="opacity-70">
                                   ({formatBytes(file.size)})
                                 </span>
                               </button>
@@ -260,13 +260,13 @@ function PurchasesContent() {
                           })}
                         </div>
                       ) : (
-                        <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-slate-500">
+                        <p className="mt-2 inline-flex items-center gap-1.5 text-xs text-[#112D4E]/75">
                           <FileText className="h-3.5 w-3.5" />
                           No active files attached to this product.
                         </p>
                       )
                     ) : (
-                      <p className="mt-2 text-xs text-slate-500">
+                      <p className="mt-2 text-xs text-[#112D4E]/75">
                         Downloads are available only for paid orders.
                       </p>
                     )}
@@ -286,7 +286,7 @@ export default function PurchasesPage() {
     <Suspense
       fallback={
         <div className="flex min-h-60 items-center justify-center">
-          <Loader2 className="h-7 w-7 animate-spin text-blue-600" />
+          <Loader2 className="h-7 w-7 animate-spin text-[#3F72AF]" />
         </div>
       }
     >

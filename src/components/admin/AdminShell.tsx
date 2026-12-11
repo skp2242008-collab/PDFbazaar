@@ -63,18 +63,18 @@ export function AdminShell({ adminEmail }: { adminEmail: string }) {
   }
 
   return (
-    <div className="min-h-screen bg-slate-50">
-      <header className="border-b border-slate-200 bg-white">
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-2 px-3 sm:px-6">
-          <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
+    <div className="min-h-screen bg-[#F9F7F7]">
+      <header className="border-b border-[#DBE2EF] bg-white">
+        <div className="mx-auto flex h-14 max-w-7xl items-center justify-between gap-2 px-2.5 sm:h-16 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-4">
             <Link
               href="/"
-              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50 sm:px-3"
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#DBE2EF] px-2.5 py-1.5 text-xs font-semibold text-[#112D4E] hover:bg-[#F9F7F7] sm:px-3"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
               Storefront
             </Link>
-            <h1 className="truncate text-base font-extrabold text-slate-900 sm:text-lg">
+            <h1 className="truncate text-base font-extrabold text-[#112D4E] sm:text-lg">
               PDFBazaar Admin
             </h1>
           </div>
@@ -83,21 +83,21 @@ export function AdminShell({ adminEmail }: { adminEmail: string }) {
             <button
               type="button"
               onClick={() => setRefreshKey((k) => k + 1)}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-[#DBE2EF] px-2.5 py-1.5 text-xs font-semibold text-[#112D4E] hover:bg-[#F9F7F7]"
               title="Refresh dashboard data"
             >
               <RefreshCw className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Refresh</span>
             </button>
-            <span className="hidden text-xs font-medium text-slate-500 md:inline">
+            <span className="hidden text-xs font-medium text-[#112D4E]/75 md:inline">
               {adminEmail}
             </span>
           </div>
         </div>
       </header>
 
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
-        <div className="mb-6 flex gap-2 overflow-x-auto pb-2">
+      <div className="mx-auto max-w-7xl px-2.5 py-4 sm:px-6 sm:py-6">
+        <div className="mb-4 flex gap-1.5 overflow-x-auto pb-2 sm:mb-6 sm:gap-2">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.id;
@@ -106,13 +106,13 @@ export function AdminShell({ adminEmail }: { adminEmail: string }) {
                 key={tab.id}
                 type="button"
                 onClick={() => selectTab(tab.id)}
-                className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${
+                className={`inline-flex shrink-0 items-center gap-1.5 rounded-xl px-3 py-1.5 text-xs font-semibold transition sm:gap-2 sm:px-4 sm:py-2 sm:text-sm ${
                   active
-                    ? "bg-blue-600 text-white shadow-xs"
-                    : "border border-slate-200 bg-white text-slate-700 hover:bg-slate-100"
+                    ? "bg-[#3F72AF] text-white shadow-xs"
+                    : "border border-[#DBE2EF] bg-white text-[#112D4E] hover:bg-[#DBE2EF]/50"
                 }`}
               >
-                <Icon className="h-4 w-4" />
+                <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                 {tab.label}
               </button>
             );

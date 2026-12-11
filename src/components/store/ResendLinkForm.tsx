@@ -44,21 +44,21 @@ export function ResendLinkForm({
   }
 
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-xs sm:p-8">
+    <div className="rounded-2xl border border-[#DBE2EF] bg-white p-4 shadow-xs sm:p-8">
       <div className="flex items-center gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
-          <MailCheck className="h-5 w-5" aria-hidden="true" />
+        <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DBE2EF] text-[#112D4E]">
+          <MailCheck className="h-5 w-5 text-[#3F72AF]" aria-hidden="true" />
         </span>
-        <h1 className="text-xl font-bold text-slate-900">{heading}</h1>
+        <h1 className="text-lg font-bold text-[#112D4E] sm:text-xl">{heading}</h1>
       </div>
 
-      <p className="mt-2 text-sm text-slate-600">{description}</p>
+      <p className="mt-2 text-sm text-[#112D4E]/75">{description}</p>
 
-      <form onSubmit={handleSubmit} className="mt-5 space-y-4">
+      <form onSubmit={handleSubmit} className="mt-4 space-y-3.5 sm:mt-5 sm:space-y-4">
         <div>
           <label
             htmlFor="resend-email"
-            className="block text-sm font-medium text-slate-700"
+            className="block text-xs font-semibold uppercase tracking-wide text-[#112D4E]/75"
           >
             Checkout Email Address
           </label>
@@ -69,14 +69,14 @@ export function ResendLinkForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-600/20"
+            className="mt-1 w-full rounded-xl border border-[#DBE2EF] bg-[#F9F7F7] px-3.5 py-2.5 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF] focus:bg-white focus:ring-2 focus:ring-[#3F72AF]/20"
           />
         </div>
 
         {message && (
           <div
             role="status"
-            className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-800"
+            className="rounded-xl border border-[#3F72AF]/25 bg-[#DBE2EF]/50 px-3.5 py-2.5 text-sm text-[#112D4E]"
           >
             {message}
           </div>
@@ -94,7 +94,7 @@ export function ResendLinkForm({
         <button
           type="submit"
           disabled={loading}
-          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-blue-700 disabled:opacity-60"
+          className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#3F72AF] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#112D4E] disabled:opacity-60"
         >
           {loading ? (
             <>

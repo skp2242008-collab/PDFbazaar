@@ -58,7 +58,7 @@ export default async function ProductPage({
   ]);
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-8 sm:px-6">
+    <div className="mx-auto max-w-6xl px-2.5 py-4 sm:px-6 sm:py-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(productJsonLd) }}
@@ -70,27 +70,27 @@ export default async function ProductPage({
 
       <nav
         aria-label="Breadcrumb"
-        className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-slate-500"
+        className="mb-6 flex flex-wrap items-center gap-1.5 text-sm text-[#112D4E]/70"
       >
-        <Link href="/" className="hover:text-blue-600">
+        <Link href="/" className="hover:text-[#3F72AF]">
           Home
         </Link>
         <ChevronRight className="h-4 w-4" aria-hidden="true" />
         <Link
           href={`/${product.category.slug}`}
-          className="hover:text-blue-600"
+          className="hover:text-[#3F72AF]"
         >
           {product.category.name}
         </Link>
         <ChevronRight className="h-4 w-4" aria-hidden="true" />
         <Link
           href={`/${product.category.slug}/${product.type.slug}`}
-          className="hover:text-blue-600"
+          className="hover:text-[#3F72AF]"
         >
           {product.type.name}
         </Link>
         <ChevronRight className="h-4 w-4" aria-hidden="true" />
-        <span className="truncate font-medium text-slate-900">
+        <span className="truncate font-medium text-[#112D4E]">
           {product.title}
         </span>
       </nav>

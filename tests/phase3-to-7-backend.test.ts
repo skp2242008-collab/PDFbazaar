@@ -2,6 +2,7 @@ import crypto from "node:crypto";
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import mongoose from "mongoose";
 import { resetEnvCacheForTests } from "@/lib/env";
+import { getActivePaymentProvider, resolveActiveGatewayName } from "@/lib/payments";
 import { CashfreePaymentProvider } from "@/lib/payments/cashfree";
 import { RazorpayPaymentProvider } from "@/lib/payments/razorpay";
 import { fulfillOrderPayment } from "@/lib/payments/fulfillment";
@@ -266,5 +267,46 @@ describe("Phases 3-7: Payments, Webhooks, Idempotency, Cart Clear & Secure Token
     await expect(
       ViewDedupe.create({ hash: "view_hash_1" })
     ).rejects.toThrow();
+  });
+
+  it("prioritizes Razorpay whenever Cashfree credentials are missing or PAYMENT_GATEWAY is unset", () => {
+    const prevGateway = process.env.PAYMENT_GATEWAY;
+    const prevCfId = process.env.CASHFREE_CLIENT_ID;
+    const prevCfSecret = process.env.CASHFREE_CLIENT_SECRET;
+    const prevRzpId = process.env.RAZORPAY_KEY_ID;
+    const prevRzpSecret = process.env.RAZORPAY_KEY_SECRET;
+
+    try {
+      // Case 1: PAYMENT_GATEWAY=CASHFREE left in .env, Cashfree keys empty, Razorpay configured
+      process.env.PAYMENT_GATEWAY = "CASHFREE";
+      process.env.CASHFREE_CLIENT_ID = "";
+      process.env.CASHFREE_CLIENT_SECRET = "";
+      process.env.RAZORPAY_KEY_ID = "rzp_test_id";
+      process.env.RAZORPAY_KEY_SECRET = "rzp_test_secret_123";
+      resetEnvCacheForTests();
+      expect(resolveActiveGatewayName()).toBe("RAZORPAY");
+      expect(getActivePaymentProvider().name).toBe("RAZORPAY");
+
+      // Case 2: Both configured and PAYMENT_GATEWAY=CASHFREE explicitly requested
+      process.env.CASHFREE_CLIENT_ID = "cf_test_id";
+      process.env.CASHFREE_CLIENT_SECRET = "cf_test_secret_123";
+      resetEnvCacheForTests();
+      expect(resolveActiveGatewayName()).toBe("CASHFREE");
+      expect(getActivePaymentProvider().name).toBe("CASHFREE");
+
+      // Case 3: PAYMENT_GATEWAY unset -> defaults to RAZORPAY priority
+      delete process.env.PAYMENT_GATEWAY;
+      resetEnvCacheForTests();
+      expect(resolveActiveGatewayName()).toBe("RAZORPAY");
+      expect(getActivePaymentProvider().name).toBe("RAZORPAY");
+    } finally {
+      if (prevGateway === undefined) delete process.env.PAYMENT_GATEWAY;
+      else process.env.PAYMENT_GATEWAY = prevGateway;
+      process.env.CASHFREE_CLIENT_ID = prevCfId ?? "cf_test_id";
+      process.env.CASHFREE_CLIENT_SECRET = prevCfSecret ?? "cf_test_secret_123";
+      process.env.RAZORPAY_KEY_ID = prevRzpId ?? "rzp_test_id";
+      process.env.RAZORPAY_KEY_SECRET = prevRzpSecret ?? "rzp_test_secret_123";
+      resetEnvCacheForTests();
+    }
   });
 });

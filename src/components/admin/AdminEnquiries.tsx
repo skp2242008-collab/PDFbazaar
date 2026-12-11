@@ -57,7 +57,7 @@ export function AdminEnquiries({ refreshKey = 0 }: { refreshKey?: number }) {
         <select
           value={status}
           onChange={(e) => setStatus(e.target.value)}
-          className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm"
+          className="rounded-xl border border-[#DBE2EF] bg-white px-3 py-2 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF]"
         >
           <option value="all">All Enquiries</option>
           <option value="unread">Unread Only</option>
@@ -67,10 +67,10 @@ export function AdminEnquiries({ refreshKey = 0 }: { refreshKey?: number }) {
 
       {loading ? (
         <div className="flex h-44 items-center justify-center">
-          <Loader2 className="h-6 w-6 animate-spin text-blue-600" />
+          <Loader2 className="h-6 w-6 animate-spin text-[#3F72AF]" />
         </div>
       ) : enquiries.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center text-sm text-slate-500">
+        <div className="rounded-2xl border border-dashed border-[#DBE2EF] bg-white p-10 text-center text-sm text-[#112D4E]/70">
           No contact enquiries found.
         </div>
       ) : (
@@ -79,30 +79,30 @@ export function AdminEnquiries({ refreshKey = 0 }: { refreshKey?: number }) {
             <div
               key={e._id}
               className={`rounded-2xl border bg-white p-4 shadow-xs ${
-                e.isRead ? "border-slate-200" : "border-blue-300 bg-blue-50/20"
+                e.isRead ? "border-[#DBE2EF]" : "border-[#3F72AF]/40 bg-[#DBE2EF]/25"
               }`}
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                  <Mail className="h-4 w-4 text-blue-600" />
-                  <span className="text-sm font-bold text-slate-900">
+                  <Mail className="h-4 w-4 text-[#3F72AF]" />
+                  <span className="text-sm font-bold text-[#112D4E]">
                     {e.email}
                   </span>
                   {!e.isRead && (
-                    <span className="rounded-full bg-blue-600 px-2 py-0.5 text-[10px] font-bold text-white">
+                    <span className="rounded-full bg-[#3F72AF] px-2 py-0.5 text-[10px] font-bold text-white">
                       UNREAD
                     </span>
                   )}
                 </div>
 
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-slate-500">
+                  <span className="text-xs text-[#112D4E]/65">
                     {new Date(e.createdAt).toLocaleString("en-IN")}
                   </span>
                   <button
                     type="button"
                     onClick={() => toggleRead(e)}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#DBE2EF] px-2.5 py-1 text-xs font-medium text-[#112D4E] hover:bg-[#F9F7F7]"
                   >
                     <Check className="h-3.5 w-3.5" />
                     {e.isRead ? "Mark Unread" : "Mark Read"}
@@ -118,7 +118,7 @@ export function AdminEnquiries({ refreshKey = 0 }: { refreshKey?: number }) {
                 </div>
               </div>
 
-              <p className="mt-2.5 whitespace-pre-line text-sm text-slate-700">
+              <p className="mt-2.5 whitespace-pre-line text-sm text-[#112D4E]/80">
                 {e.message}
               </p>
             </div>

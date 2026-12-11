@@ -10,7 +10,7 @@ export const metadata = buildSiteMetadata({
 
 export default function ResendLinkPage() {
   return (
-    <div className="mx-auto max-w-lg px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-lg px-2.5 py-6 sm:px-6 sm:py-12">
       <ResendLinkForm />
     </div>
   );

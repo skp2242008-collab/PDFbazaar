@@ -198,7 +198,7 @@ export default function CheckoutModal({
                 : `${items.length} Digital Products`,
             order_id: String(checkout.clientPayload.razorpayOrderId),
             prefill: { email: targetEmail },
-            theme: { color: "#10b981" },
+            theme: { color: "#3F72AF" },
             handler: async (response: {
               razorpay_payment_id: string;
               razorpay_order_id: string;
@@ -236,7 +236,7 @@ export default function CheckoutModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/65 p-3 sm:p-5 backdrop-blur-xs"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#112D4E]/70 p-2 backdrop-blur-xs sm:p-5"
       role="dialog"
       aria-modal="true"
       aria-labelledby="checkout-modal-title"
@@ -244,50 +244,50 @@ export default function CheckoutModal({
         if (e.target === e.currentTarget && !loading) onClose();
       }}
     >
-      <div className="relative grid max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-[#f4f4f0] shadow-2xl md:grid-cols-12 md:overflow-hidden">
+      <div className="relative grid max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[#DBE2EF] bg-[#F9F7F7] shadow-2xl md:grid-cols-12 md:overflow-hidden">
         <button
           type="button"
           onClick={onClose}
           disabled={loading}
           aria-label="Close checkout"
-          className="absolute right-3 top-3 z-20 rounded-full bg-white/90 p-1.5 text-slate-600 shadow-sm hover:bg-white hover:text-slate-900 md:bg-white/15 md:text-white md:hover:bg-white/25 md:hover:text-white"
+          className="absolute right-2.5 top-2.5 z-20 rounded-full bg-white/90 p-1.5 text-[#112D4E] shadow-sm hover:bg-white md:bg-white/15 md:text-white md:hover:bg-white/25 md:hover:text-white"
         >
           <X className="h-4 w-4" />
         </button>
 
         {/* Left Column: Contact & Payment */}
-        <div className="flex flex-col justify-between p-5 sm:p-7 md:col-span-7">
+        <div className="flex flex-col justify-between p-4 sm:p-7 md:col-span-7">
           <div>
             <nav
               aria-label="Checkout steps"
-              className="flex items-center gap-1.5 text-xs font-medium text-slate-500"
+              className="flex items-center gap-1.5 text-xs font-medium text-[#112D4E]/70"
             >
               <span>Cart</span>
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="font-semibold text-slate-900">Information</span>
+              <span className="font-semibold text-[#112D4E]">Information</span>
               <ChevronRight className="h-3.5 w-3.5" aria-hidden="true" />
               <span>Payment</span>
             </nav>
 
             <h2
               id="checkout-modal-title"
-              className="mt-3 text-xl font-extrabold text-slate-900"
+              className="mt-2.5 text-lg font-extrabold text-[#112D4E] sm:mt-3 sm:text-xl"
             >
               Contact Information
             </h2>
-            <p className="mt-1 text-xs text-slate-600">
+            <p className="mt-1 text-xs text-[#112D4E]/70">
               {user
                 ? "Your files unlock immediately under My Purchases after verification."
                 : "Enter your email address to receive your instant secure download link."}
             </p>
 
-            <form onSubmit={handleProceed} className="mt-5 space-y-4">
+            <form onSubmit={handleProceed} className="mt-4 space-y-3.5 sm:mt-5 sm:space-y-4">
               {user ? (
-                <div className="rounded-xl border border-slate-200 bg-white px-4 py-3 text-sm text-slate-800 shadow-2xs">
-                  <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                <div className="rounded-xl border border-[#DBE2EF] bg-white px-3.5 py-2.5 text-sm text-[#112D4E] shadow-2xs sm:px-4 sm:py-3">
+                  <div className="text-[11px] font-semibold uppercase tracking-wide text-[#3F72AF]">
                     Signed-in Account
                   </div>
-                  <div className="mt-0.5 font-semibold text-slate-900">
+                  <div className="mt-0.5 font-semibold text-[#112D4E]">
                     {user.email}
                   </div>
                 </div>
@@ -295,7 +295,7 @@ export default function CheckoutModal({
                 <div>
                   <label
                     htmlFor="guest-checkout-email"
-                    className="block text-[11px] font-semibold uppercase tracking-wide text-slate-500"
+                    className="block text-[11px] font-semibold uppercase tracking-wide text-[#112D4E]/75"
                   >
                     Email ID
                   </label>
@@ -306,27 +306,27 @@ export default function CheckoutModal({
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 shadow-2xs outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                    className="mt-1.5 w-full rounded-xl border border-[#DBE2EF] bg-white px-3.5 py-2.5 text-sm text-[#112D4E] shadow-2xs outline-none focus:border-[#3F72AF] focus:ring-2 focus:ring-[#3F72AF]/20"
                   />
                 </div>
               )}
 
               <div>
-                <div className="text-[11px] font-semibold uppercase tracking-wide text-slate-500">
+                <div className="text-[11px] font-semibold uppercase tracking-wide text-[#112D4E]/75">
                   Payment Methods Supported
                 </div>
                 <div className="mt-1.5 grid grid-cols-3 gap-2">
                   {["UPI / GPay", "Cards", "NetBanking"].map((method) => (
                     <div
                       key={method}
-                      className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-center text-xs font-semibold text-slate-700 shadow-2xs"
+                      className="rounded-xl border border-[#DBE2EF] bg-white px-2 py-2 text-center text-[11px] font-semibold text-[#112D4E] shadow-2xs sm:px-3 sm:text-xs"
                     >
                       {method}
                     </div>
                   ))}
                 </div>
-                <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] text-slate-500">
-                  <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
+                <p className="mt-2 inline-flex items-center gap-1.5 text-[11px] text-[#112D4E]/75">
+                  <ShieldCheck className="h-3.5 w-3.5 text-[#3F72AF]" />
                   All transactions are encrypted &amp; verified server-side.
                 </p>
               </div>
@@ -343,7 +343,7 @@ export default function CheckoutModal({
               <button
                 type="submit"
                 disabled={loading}
-                className="flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-emerald-600 disabled:opacity-60"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#3F72AF] px-5 py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#112D4E] disabled:opacity-60"
               >
                 {loading ? (
                   <>
@@ -361,13 +361,13 @@ export default function CheckoutModal({
           </div>
         </div>
 
-        {/* Right Column: Charcoal Summary Panel */}
-        <div className="relative flex flex-col justify-between overflow-hidden bg-[#2c3437] p-5 text-white sm:p-7 md:col-span-5">
-          {/* Subtle decorative watermark matching split checkout aesthetic */}
+        {/* Right Column: Navy Order Summary Panel */}
+        <div className="relative flex flex-col justify-between overflow-hidden bg-[#112D4E] p-4 text-white sm:p-7 md:col-span-5">
+          {/* Subtle decorative watermark */}
           <svg
             aria-hidden="true"
             viewBox="0 0 200 200"
-            className="pointer-events-none absolute -bottom-16 -right-16 h-64 w-64 text-white/[0.05]"
+            className="pointer-events-none absolute -bottom-16 -right-16 h-64 w-64 text-[#DBE2EF]/[0.12]"
           >
             <circle
               cx="100"
@@ -398,19 +398,19 @@ export default function CheckoutModal({
           </svg>
 
           <div className="relative z-10">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-slate-300">
+            <h3 className="text-xs font-semibold uppercase tracking-wider text-[#DBE2EF]">
               Order Summary ({items.length})
             </h3>
 
-            <div className="mt-4 max-h-52 space-y-3 overflow-y-auto pr-1">
+            <div className="mt-3.5 max-h-48 space-y-2.5 overflow-y-auto pr-1 sm:mt-4 sm:max-h-52 sm:space-y-3">
               {items.map((item) => {
                 const thumb = item.previewImages[0];
                 return (
                   <div
                     key={item._id}
-                    className="flex items-center gap-3 rounded-xl bg-white/5 p-2.5"
+                    className="flex items-center gap-3 rounded-xl bg-white/10 p-2.5"
                   >
-                    <div className="h-12 w-14 shrink-0 overflow-hidden rounded-lg bg-white/10">
+                    <div className="h-11 w-13 shrink-0 overflow-hidden rounded-lg bg-white/10 sm:h-12 sm:w-14">
                       {thumb ? (
                         // eslint-disable-next-line @next/next/no-img-element
                         <img
@@ -419,7 +419,7 @@ export default function CheckoutModal({
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <div className="flex h-full w-full items-center justify-center text-slate-400">
+                        <div className="flex h-full w-full items-center justify-center text-[#DBE2EF]">
                           <FileText className="h-5 w-5" />
                         </div>
                       )}
@@ -428,7 +428,7 @@ export default function CheckoutModal({
                       <p className="truncate text-xs font-semibold text-white">
                         {item.title}
                       </p>
-                      <p className="text-[11px] text-slate-300">
+                      <p className="text-[11px] text-[#DBE2EF]">
                         {item.category.name} • {item.type.name}
                       </p>
                     </div>
@@ -441,30 +441,30 @@ export default function CheckoutModal({
             </div>
           </div>
 
-          <div className="relative z-10 mt-6 space-y-2.5 border-t border-white/15 pt-4 text-xs">
-            <div className="flex justify-between text-slate-300">
+          <div className="relative z-10 mt-5 space-y-2 border-t border-white/15 pt-4 text-xs sm:mt-6 sm:space-y-2.5">
+            <div className="flex justify-between text-[#F9F7F7]/80">
               <span className="uppercase tracking-wide">Price</span>
-              <span className="tabular-nums font-medium text-white">
+              <span className="font-medium tabular-nums text-white">
                 {formatINR(originalTotal)}
               </span>
             </div>
             {savings > 0 && (
-              <div className="flex justify-between text-emerald-300">
+              <div className="flex justify-between text-[#DBE2EF]">
                 <span className="uppercase tracking-wide">Discount</span>
-                <span className="tabular-nums font-medium">
+                <span className="font-medium tabular-nums">
                   -{formatINR(savings)}
                 </span>
               </div>
             )}
-            <div className="flex justify-between text-slate-300">
+            <div className="flex justify-between text-[#F9F7F7]/80">
               <span className="uppercase tracking-wide">Delivery</span>
-              <span className="font-medium text-emerald-300">
+              <span className="font-medium text-[#DBE2EF]">
                 Instant Digital
               </span>
             </div>
             <div className="flex justify-between border-t border-white/15 pt-3 text-base font-extrabold text-white">
               <span className="uppercase tracking-wide">Total</span>
-              <span className="tabular-nums text-emerald-400">
+              <span className="tabular-nums text-[#DBE2EF]">
                 {formatINR(total)}
               </span>
             </div>

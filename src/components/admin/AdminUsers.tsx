@@ -87,15 +87,15 @@ export function AdminUsers({ refreshKey = 0 }: { refreshKey?: number }) {
         </select>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+      <div className="overflow-x-auto rounded-2xl border border-[#DBE2EF] bg-white shadow-xs">
         {loading ? (
           <div className="flex h-44 items-center justify-center">
-            <Loader2 className="h-6 w-6 animate-spin text-blue-600" />
+            <Loader2 className="h-6 w-6 animate-spin text-[#3F72AF]" />
           </div>
         ) : (
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-slate-600">
+              <tr className="border-b border-[#DBE2EF] bg-[#F9F7F7] text-[#112D4E]/75">
                 <th className="px-4 py-3 font-semibold">Name</th>
                 <th className="px-4 py-3 font-semibold">Email</th>
                 <th className="px-4 py-3 font-semibold">Registered</th>
@@ -103,25 +103,25 @@ export function AdminUsers({ refreshKey = 0 }: { refreshKey?: number }) {
                 <th className="px-4 py-3 font-semibold">Total Spent</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#DBE2EF]/60">
               {users.map((u) => (
-                <tr key={u._id} className="hover:bg-slate-50/70">
-                  <td className="px-4 py-3 font-semibold text-slate-900">
+                <tr key={u._id} className="hover:bg-[#F9F7F7]/80">
+                  <td className="px-4 py-3 font-semibold text-[#112D4E]">
                     {u.name}
                   </td>
-                  <td className="px-4 py-3 text-slate-600">{u.email}</td>
-                  <td className="px-4 py-3 text-slate-500">
+                  <td className="px-4 py-3 text-[#112D4E]/75">{u.email}</td>
+                  <td className="px-4 py-3 text-[#112D4E]/60">
                     {new Date(u.createdAt).toLocaleDateString("en-IN")}
                   </td>
-                  <td className="px-4 py-3">{u.purchaseCount}</td>
-                  <td className="px-4 py-3 font-semibold text-slate-900">
+                  <td className="px-4 py-3 text-[#112D4E]">{u.purchaseCount}</td>
+                  <td className="px-4 py-3 font-semibold text-[#112D4E]">
                     {formatINR(u.totalSpent)}
                   </td>
                 </tr>
               ))}
               {users.length === 0 && (
                 <tr>
-                  <td colSpan={5} className="py-10 text-center text-slate-400">
+                  <td colSpan={5} className="py-10 text-center text-[#112D4E]/50">
                     No users found.
                   </td>
                 </tr>

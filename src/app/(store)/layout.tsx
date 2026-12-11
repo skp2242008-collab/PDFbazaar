@@ -7,7 +7,7 @@ export default function StoreLayout({
 }) {
   // Note: Website intentionally has NO FOOTER per specification.
   return (
-    <div className="min-h-screen bg-[#f4f4f0]">
+    <div className="min-h-screen bg-[#F9F7F7]">
       <Navbar />
       <main>{children}</main>
     </div>

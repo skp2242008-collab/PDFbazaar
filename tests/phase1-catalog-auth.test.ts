@@ -38,7 +38,7 @@ describe("Phase 0 & 1: Env, Auth Session, Models & Safe Reassign", () => {
   it("validates environment variables cleanly", () => {
     const env = getEnv();
     expect(env.Admin_email).toBe("owner@pdfbazaar.com");
-    expect(env.PAYMENT_GATEWAY).toBe("CASHFREE");
+    expect(env.PAYMENT_GATEWAY).toBe("RAZORPAY");
   });
 
   it("enforces case-insensitive Admin_email check on JWT verification", async () => {

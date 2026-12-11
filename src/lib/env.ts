@@ -27,7 +27,10 @@ const baseEnvSchema = z.object({
     .email("Admin_email must be a valid email address")
     .transform((v) => v.toLowerCase()),
   STORAGE_PROVIDER: z.enum(["CLOUDINARY"]).default("CLOUDINARY"),
-  PAYMENT_GATEWAY: z.enum(["CASHFREE", "RAZORPAY"]).default("CASHFREE"),
+  PAYMENT_GATEWAY: z.preprocess(
+    (v) => (typeof v === "string" && v.trim() === "" ? undefined : v),
+    z.enum(["RAZORPAY", "CASHFREE"]).default("RAZORPAY")
+  ),
   MAX_FILE_SIZE_MB: z.coerce.number().positive().max(100).default(10),
   MAX_PREVIEW_IMAGES: z.coerce.number().int().positive().max(20).default(8),
   DOWNLOAD_LINK_EXPIRES_MINUTES: z.coerce
@@ -159,4 +162,18 @@ export function requireEmailEnv() {
 
 export function isEmailConfigured(): boolean {
   return emailEnvSchema.safeParse(process.env).success;
+}
+
+export function isRazorpayConfigured(): boolean {
+  return Boolean(
+    process.env.RAZORPAY_KEY_ID?.trim() &&
+      process.env.RAZORPAY_KEY_SECRET?.trim()
+  );
+}
+
+export function isCashfreeConfigured(): boolean {
+  return Boolean(
+    process.env.CASHFREE_CLIENT_ID?.trim() &&
+      process.env.CASHFREE_CLIENT_SECRET?.trim()
+  );
 }

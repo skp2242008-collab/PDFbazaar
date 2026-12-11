@@ -230,28 +230,28 @@ export function AdminCategories({ refreshKey = 0 }: { refreshKey?: number }) {
         </div>
       )}
       {notice && (
-        <div className="rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-700">
+        <div className="rounded-xl border border-[#3F72AF]/25 bg-[#DBE2EF]/50 px-4 py-3 text-sm text-[#112D4E]">
           {notice}
         </div>
       )}
 
-      <div className="grid gap-6 lg:grid-cols-2">
+      <div className="grid gap-4 sm:gap-6 lg:grid-cols-2">
         {/* Category Form */}
         <form
           onSubmit={saveCategory}
-          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-3"
+          className="space-y-3 rounded-2xl border border-[#DBE2EF] bg-white p-3.5 shadow-xs sm:p-5"
         >
-          <h3 className="text-base font-bold text-slate-900">
+          <h3 className="text-base font-bold text-[#112D4E]">
             {editingCatId ? "Edit Main Category" : "Add Main Category"}
           </h3>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="grid gap-2.5 sm:grid-cols-3 sm:gap-3">
             <input
               type="text"
               required
               value={catName}
               onChange={(e) => setCatName(e.target.value)}
               placeholder="Category Name (e.g. NOTES)"
-              className="sm:col-span-2 rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="rounded-xl border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF] sm:col-span-2"
             />
             <input
               type="number"
@@ -259,14 +259,14 @@ export function AdminCategories({ refreshKey = 0 }: { refreshKey?: number }) {
               value={catOrder}
               onChange={(e) => setCatOrder(e.target.value)}
               placeholder="Order"
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="rounded-xl border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF]"
             />
           </div>
           <div className="flex gap-2">
             <button
               type="submit"
               disabled={savingCat}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#3F72AF] px-4 py-2 text-sm font-semibold text-white hover:bg-[#112D4E] disabled:opacity-60"
             >
               {savingCat ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -283,7 +283,7 @@ export function AdminCategories({ refreshKey = 0 }: { refreshKey?: number }) {
                   setCatName("");
                   setCatOrder("0");
                 }}
-                className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-xl border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] hover:bg-[#F9F7F7]"
               >
                 Cancel
               </button>
@@ -294,17 +294,17 @@ export function AdminCategories({ refreshKey = 0 }: { refreshKey?: number }) {
         {/* Type Form */}
         <form
           onSubmit={saveType}
-          className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs space-y-3"
+          className="space-y-3 rounded-2xl border border-[#DBE2EF] bg-white p-3.5 shadow-xs sm:p-5"
         >
-          <h3 className="text-base font-bold text-slate-900">
+          <h3 className="text-base font-bold text-[#112D4E]">
             {editingTypeId ? "Edit Type" : "Add Type to Category"}
           </h3>
-          <div className="grid gap-3 sm:grid-cols-2">
+          <div className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
             <select
               required
               value={typeCategoryId}
               onChange={(e) => setTypeCategoryId(e.target.value)}
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="rounded-xl border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF]"
             >
               {categories.map((c) => (
                 <option key={c._id} value={c._id}>
@@ -318,22 +318,22 @@ export function AdminCategories({ refreshKey = 0 }: { refreshKey?: number }) {
               value={typeName}
               onChange={(e) => setTypeName(e.target.value)}
               placeholder="Type Name (e.g. School Mathematics)"
-              className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="rounded-xl border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF]"
             />
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5 sm:gap-3">
             <input
               type="number"
               min={0}
               value={typeOrder}
               onChange={(e) => setTypeOrder(e.target.value)}
               placeholder="Order"
-              className="w-28 rounded-xl border border-slate-300 px-3 py-2 text-sm"
+              className="w-24 rounded-xl border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] outline-none focus:border-[#3F72AF] sm:w-28"
             />
             <button
               type="submit"
               disabled={savingType || !typeCategoryId}
-              className="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white hover:bg-slate-800 disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#112D4E] px-4 py-2 text-sm font-semibold text-white hover:bg-[#3F72AF] disabled:opacity-60"
             >
               {savingType ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -349,7 +349,7 @@ export function AdminCategories({ refreshKey = 0 }: { refreshKey?: number }) {
                   setEditingTypeId(null);
                   setTypeName("");
                 }}
-                className="rounded-xl border border-slate-300 px-3 py-2 text-sm"
+                className="rounded-xl border border-[#DBE2EF] px-3 py-2 text-sm text-[#112D4E] hover:bg-[#F9F7F7]"
               >
                 Cancel
               </button>
@@ -361,21 +361,21 @@ export function AdminCategories({ refreshKey = 0 }: { refreshKey?: number }) {
       {/* Category & Type List */}
       {loading ? (
         <div className="flex h-40 items-center justify-center">
-          <Loader2 className="h-6 w-6 animate-spin text-blue-600" />
+          <Loader2 className="h-6 w-6 animate-spin text-[#3F72AF]" />
         </div>
       ) : (
-        <div className="space-y-4">
+        <div className="space-y-3 sm:space-y-4">
           {categories.map((cat) => (
             <div
               key={cat._id}
-              className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+              className="rounded-2xl border border-[#DBE2EF] bg-white p-3.5 shadow-xs sm:p-5"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#DBE2EF]/70 pb-3">
                 <div className="flex items-center gap-2">
-                  <h4 className="text-base font-extrabold text-slate-900">
+                  <h4 className="text-base font-extrabold text-[#112D4E]">
                     {cat.name}
                   </h4>
-                  <span className="rounded bg-slate-100 px-2 py-0.5 text-xs text-slate-600">
+                  <span className="rounded bg-[#F9F7F7] px-2 py-0.5 text-xs text-[#112D4E]/70">
                     /{cat.slug}
                   </span>
                 </div>
@@ -388,7 +388,7 @@ export function AdminCategories({ refreshKey = 0 }: { refreshKey?: number }) {
                       setCatName(cat.name);
                       setCatOrder(String(cat.order));
                     }}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#DBE2EF] px-2.5 py-1.5 text-xs font-medium text-[#112D4E] hover:bg-[#F9F7F7]"
                   >
                     <Edit2 className="h-3.5 w-3.5" />
                     Edit
@@ -408,9 +408,9 @@ export function AdminCategories({ refreshKey = 0 }: { refreshKey?: number }) {
                 {cat.types.map((t) => (
                   <div
                     key={t._id}
-                    className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs"
+                    className="inline-flex items-center gap-2 rounded-xl border border-[#DBE2EF] bg-[#F9F7F7] px-3 py-1.5 text-xs"
                   >
-                    <span className="font-semibold text-slate-800">
+                    <span className="font-semibold text-[#112D4E]">
                       {t.name}
                     </span>
                     <button
@@ -422,7 +422,7 @@ export function AdminCategories({ refreshKey = 0 }: { refreshKey?: number }) {
                         setTypeCategoryId(cat._id);
                         setTypeOrder(String(t.order));
                       }}
-                      className="text-slate-500 hover:text-blue-600"
+                      className="text-[#112D4E]/60 hover:text-[#3F72AF]"
                     >
                       <Edit2 className="h-3.5 w-3.5" />
                     </button>

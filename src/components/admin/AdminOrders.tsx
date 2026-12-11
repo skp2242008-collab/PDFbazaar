@@ -138,15 +138,15 @@ export function AdminOrders({ refreshKey = 0 }: { refreshKey?: number }) {
         </select>
       </div>
 
-      <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+      <div className="overflow-x-auto rounded-2xl border border-[#DBE2EF] bg-white shadow-xs">
         {loading ? (
           <div className="flex h-44 items-center justify-center">
-            <Loader2 className="h-6 w-6 animate-spin text-blue-600" />
+            <Loader2 className="h-6 w-6 animate-spin text-[#3F72AF]" />
           </div>
         ) : (
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50 text-slate-600">
+              <tr className="border-b border-[#DBE2EF] bg-[#F9F7F7] text-[#112D4E]/75">
                 <th className="px-4 py-3 font-semibold">Order ID</th>
                 <th className="px-4 py-3 font-semibold">Customer</th>
                 <th className="px-4 py-3 font-semibold">Products</th>
@@ -157,7 +157,7 @@ export function AdminOrders({ refreshKey = 0 }: { refreshKey?: number }) {
                 <th className="px-4 py-3 font-semibold text-right">Verify</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#DBE2EF]/60">
               {orders.map((o) => (
                 <tr key={o._id} className="hover:bg-slate-50/70">
                   <td className="px-4 py-3 font-mono font-semibold text-slate-900">
@@ -190,7 +190,7 @@ export function AdminOrders({ refreshKey = 0 }: { refreshKey?: number }) {
                         type="button"
                         disabled={verifyingId === o.orderId}
                         onClick={() => reverify(o.orderId)}
-                        className="inline-flex items-center gap-1 rounded-lg border border-blue-200 px-2.5 py-1 text-xs font-medium text-blue-700 hover:bg-blue-50 disabled:opacity-50"
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#DBE2EF] px-2.5 py-1 text-xs font-medium text-[#3F72AF] hover:bg-[#DBE2EF]/50 disabled:opacity-50"
                       >
                         <RefreshCw
                           className={`h-3 w-3 ${

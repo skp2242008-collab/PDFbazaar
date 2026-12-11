@@ -32,7 +32,7 @@ export default async function RootLayout({
 
   return (
     <html lang="en">
-      <body className="min-h-screen bg-slate-50 text-slate-900 antialiased">
+      <body className="min-h-screen bg-[#F9F7F7] text-[#112D4E] antialiased">
         <AppProvider initialUser={initialUser}>{children}</AppProvider>
       </body>
     </html>

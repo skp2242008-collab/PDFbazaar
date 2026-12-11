@@ -39,7 +39,7 @@ export function AdminOverview({ refreshKey = 0 }: { refreshKey?: number }) {
   if (loading) {
     return (
       <div className="flex min-h-64 items-center justify-center">
-        <Loader2 className="h-7 w-7 animate-spin text-blue-600" />
+        <Loader2 className="h-7 w-7 animate-spin text-[#3F72AF]" />
       </div>
     );
   }
@@ -57,31 +57,31 @@ export function AdminOverview({ refreshKey = 0 }: { refreshKey?: number }) {
       label: "Total Revenue",
       value: formatINR(data.stats.totalRevenue),
       icon: IndianRupee,
-      tone: "bg-emerald-50 text-emerald-600",
+      tone: "bg-[#DBE2EF] text-[#3F72AF]",
     },
     {
       label: "Total Products",
       value: String(data.stats.totalProducts),
       icon: Package,
-      tone: "bg-blue-50 text-blue-600",
+      tone: "bg-[#DBE2EF] text-[#3F72AF]",
     },
     {
       label: "Registered Users",
       value: String(data.stats.registeredUsers),
       icon: Users,
-      tone: "bg-indigo-50 text-indigo-600",
+      tone: "bg-[#DBE2EF] text-[#112D4E]",
     },
     {
       label: "Total Orders",
       value: String(data.stats.totalOrders),
       icon: ShoppingBag,
-      tone: "bg-slate-100 text-slate-700",
+      tone: "bg-[#F9F7F7] text-[#112D4E]",
     },
     {
       label: "Successful Payments",
       value: String(data.stats.successfulPayments),
       icon: CheckCircle2,
-      tone: "bg-emerald-50 text-emerald-600",
+      tone: "bg-[#DBE2EF] text-[#3F72AF]",
     },
     {
       label: "Pending / Failed",
@@ -92,24 +92,24 @@ export function AdminOverview({ refreshKey = 0 }: { refreshKey?: number }) {
   ];
 
   return (
-    <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
       {cards.map((card) => {
         const Icon = card.icon;
         return (
           <div
             key={card.label}
-            className="flex items-center justify-between rounded-2xl border border-slate-200 bg-white p-5 shadow-xs"
+            className="flex items-center justify-between rounded-2xl border border-[#DBE2EF] bg-white p-4 shadow-xs sm:p-5"
           >
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
+              <p className="text-xs font-semibold uppercase tracking-wide text-[#112D4E]/70">
                 {card.label}
               </p>
-              <p className="mt-1.5 text-2xl font-extrabold text-slate-900">
+              <p className="mt-1.5 text-xl font-extrabold text-[#112D4E] sm:text-2xl">
                 {card.value}
               </p>
             </div>
             <span
-              className={`flex h-11 w-11 items-center justify-center rounded-xl ${card.tone}`}
+              className={`flex h-10 w-10 items-center justify-center rounded-xl sm:h-11 sm:w-11 ${card.tone}`}
             >
               <Icon className="h-5 w-5" />
             </span>

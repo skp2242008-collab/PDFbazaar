@@ -63,15 +63,15 @@ function CheckoutStatusContent() {
   }, [orderId, user, router, refreshCart]);
 
   return (
-    <div className="mx-auto max-w-lg px-4 py-14 sm:px-6">
-      <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center shadow-xs">
+    <div className="mx-auto max-w-lg px-2.5 py-6 sm:px-6 sm:py-14">
+      <div className="rounded-2xl border border-[#DBE2EF] bg-white p-5 text-center shadow-xs sm:p-8">
         {status === "verifying" && (
           <>
-            <Loader2 className="mx-auto h-10 w-10 animate-spin text-blue-600" />
-            <h1 className="mt-4 text-xl font-bold text-slate-900">
+            <Loader2 className="mx-auto h-10 w-10 animate-spin text-[#3F72AF]" />
+            <h1 className="mt-4 text-lg font-bold text-[#112D4E] sm:text-xl">
               Verifying Your Payment...
             </h1>
-            <p className="mt-1 text-sm text-slate-500">
+            <p className="mt-1 text-sm text-[#112D4E]/75">
               Please wait while we confirm order {orderId} with the payment
               gateway.
             </p>
@@ -80,24 +80,24 @@ function CheckoutStatusContent() {
 
         {status === "successful" && (
           <>
-            <CheckCircle2 className="mx-auto h-12 w-12 text-emerald-600" />
-            <h1 className="mt-4 text-xl font-bold text-slate-900">
+            <CheckCircle2 className="mx-auto h-12 w-12 text-[#3F72AF]" />
+            <h1 className="mt-4 text-lg font-bold text-[#112D4E] sm:text-xl">
               Payment Confirmed!
             </h1>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-[#112D4E]/75">
               Check your email for your secure download link, or sign in to view
               My Purchases.
             </p>
-            <div className="mt-6 flex justify-center gap-3">
+            <div className="mt-5 flex flex-wrap justify-center gap-2.5 sm:mt-6 sm:gap-3">
               <Link
                 href="/orders/resend"
-                className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+                className="rounded-xl bg-[#3F72AF] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#112D4E]"
               >
                 Resend Download Link
               </Link>
               <Link
                 href="/"
-                className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                className="rounded-xl border border-[#DBE2EF] px-4 py-2.5 text-sm font-semibold text-[#112D4E] hover:bg-[#F9F7F7]"
               >
                 Back to Store
               </Link>
@@ -107,26 +107,26 @@ function CheckoutStatusContent() {
 
         {(status === "pending" || status === "failed" || status === "error") && (
           <>
-            <AlertCircle className="mx-auto h-12 w-12 text-amber-600" />
-            <h1 className="mt-4 text-xl font-bold text-slate-900">
+            <AlertCircle className="mx-auto h-12 w-12 text-[#3F72AF]" />
+            <h1 className="mt-4 text-lg font-bold text-[#112D4E] sm:text-xl">
               {status === "pending"
                 ? "Payment Still Pending"
                 : "Payment Not Completed"}
             </h1>
-            <p className="mt-1 text-sm text-slate-600">
+            <p className="mt-1 text-sm text-[#112D4E]/75">
               {errorMsg ||
                 `Order ${orderId} is currently ${status}. No files are unlocked until payment succeeds.`}
             </p>
-            <div className="mt-6 flex justify-center gap-3">
+            <div className="mt-5 flex flex-wrap justify-center gap-2.5 sm:mt-6 sm:gap-3">
               <Link
                 href="/cart"
-                className="rounded-xl bg-blue-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-blue-700"
+                className="rounded-xl bg-[#3F72AF] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#112D4E]"
               >
                 Return to Cart
               </Link>
               <Link
                 href="/"
-                className="rounded-xl border border-slate-300 px-4 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+                className="rounded-xl border border-[#DBE2EF] px-4 py-2.5 text-sm font-semibold text-[#112D4E] hover:bg-[#F9F7F7]"
               >
                 Browse Store
               </Link>
@@ -143,7 +143,7 @@ export default function CheckoutStatusPage() {
     <Suspense
       fallback={
         <div className="flex min-h-72 items-center justify-center">
-          <Loader2 className="h-7 w-7 animate-spin text-blue-600" />
+          <Loader2 className="h-7 w-7 animate-spin text-[#3F72AF]" />
         </div>
       }
     >
